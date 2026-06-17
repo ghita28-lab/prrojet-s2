@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "AnnuleReservation",
+    "slug": "annule-reservation",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android", "web"],
+    "scheme": "annulereservation",
+    "splash": {
+      "backgroundColor": "#f4efe6"
+    }
+  }
+}

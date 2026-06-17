@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuickCancel</title>
+    <meta name="description" content="Interface web pour annuler une reservation." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <div class="badge">QuickCancel</div>
+        <h1>Bienvenue sur QuickCancel.</h1>
+        <p>Annuler une réservation en un clic</p>
+        <div class="hero-actions">
+          <button id="open-form" type="button">Annuler reservation</button>
+          <button id="reset-view" type="button" class="secondary-button">Retour accueil</button>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-card">
+            <span>Backend</span>
+            <strong>C + SQLite</strong>
+          </div>
+          <div class="hero-card">
+            <span>Production</span>
+            <strong>Supabase</strong>
+          </div>
+          <div class="hero-card">
+            <span>Interface</span>
+            <strong>Accueil + formulaire</strong>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span>1</span>
+            <p>Cliquer sur le bouton pour ouvrir le formulaire.</p>
+          </div>
+          <div class="step">
+            <span>2</span>
+            <p>Remplir les informations de la reservation.</p>
+          </div>
+          <div class="step">
+            <span>3</span>
+            <p>Valider l'annulation et voir le resultat.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="form-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Formulaire d'annulation</h2>
+            <p>Remplissez les informations de la reservation avant de l'annuler.</p>
+          </div>
+          <span class="pill">Demo sans framework</span>
+        </div>
+
+        <form id="cancel-form" class="form-card">
+          <label>
+            Nom
+            <input id="last-name" type="text" placeholder="El Amrani" required />
+          </label>
+          <label>
+            Prenom
+            <input id="first-name" type="text" placeholder="Amina" required />
+          </label>
+          <label>
+            Telephone
+            <input id="phone" type="tel" placeholder="06 12 34 56 78" />
+          </label>
+          <label>
+            Email
+            <input id="email" type="email" placeholder="amina@email.com" />
+          </label>
+          <label>
+            Sexe
+            <select id="sex" required>
+              <option value="">Choisir</option>
+              <option value="Femme">Femme</option>
+              <option value="Homme">Homme</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </label>
+          <label>
+            Date de reservation
+            <input id="reservation-date" type="date" required />
+          </label>
+          <label>
+            Genre de reservation
+            <select id="reservation-kind" required>
+              <option value="">Choisir</option>
+              <option value="Salle de cours">Salle de cours</option>
+              <option value="Evenement">Evenement</option>
+              <option value="Transport">Transport</option>
+              <option value="Rendez-vous">Rendez-vous</option>
+            </select>
+          </label>
+          <label>
+            Motif de l'annulation
+            <textarea id="cancel-reason" rows="3" placeholder="Ex: changement d'horaire, absence, urgence"></textarea>
+          </label>
+          <label>
+            Identifiant reservation
+            <input id="reservation-id" type="number" min="1" placeholder="1" required />
+          </label>
+          <button type="submit">Annuler la reservation</button>
+        </form>
+
+        <div class="status-message" id="status-message" aria-live="polite"></div>
+
+        <aside class="preview-card">
+          <div class="output-label">Apercu de la reservation</div>
+          <div class="preview-grid">
+            <div><span>Nom</span><strong id="preview-name">-</strong></div>
+            <div><span>Prenom</span><strong id="preview-first-name">-</strong></div>
+            <div><span>Sexe</span><strong id="preview-sex">-</strong></div>
+            <div><span>Date</span><strong id="preview-date">-</strong></div>
+            <div><span>Genre</span><strong id="preview-kind">-</strong></div>
+            <div><span>ID</span><strong id="preview-id">-</strong></div>
+          </div>
+        </aside>
+
+        <div class="output-card">
+          <div class="output-label">Resultat</div>
+          <pre id="result">Aucune action encore lancee.</pre>
+        </div>
+      </section>
+
+      <section class="panel footer-panel">
+        <div>
+          <h2>Besoin d'une demo simple</h2>
+          <p>Cette version est adaptee pour une presentation de classe et reste facile a expliquer.</p>
+        </div>
+        <div class="footer-tags">
+          <span>Accueil</span>
+          <span>Formulaire</span>
+          <span>Apercu live</span>
+          <span>Backend C</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
